@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Modules</title>
+<style>
+body{margin:0;background:#101012;color:#f5f5f7;font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 20px}
+h1{margin:0 0 4px;font-size:28px}
+p{margin:0;color:#b4b4bc}
+a{color:#5ac8fa}
+article{margin-top:14px;padding:14px 16px;background:#1a1a1d;border:1px solid #2e2e34;border-radius:10px}
+h2{margin:0;font-size:17px}
+small{color:#8e8e96;font-weight:400}
+</style>
+</head>
+<body>
+<main>
+<h1>Atomic Modules</h1>
+<p>For <a href="https://derm-ic.github.io/AtomicWorkshop/mods.html">Atomic Chat UI</a>. Install them in the game: <b>/atomicchat</b>, Modules, Install modules.</p>
+<div id="list"></div>
+</main>
+<script>
+fetch('index.json').then(r=>r.json()).then(j=>{
+  for(const m of j.modules){
+    const a=document.createElement('article'),h=document.createElement('h2'),s=document.createElement('small'),p=document.createElement('p'),d=document.createElement('a');
+    h.textContent=m.name+' ';s.textContent=[m.version,(m.servers||[]).join(', ')].filter(Boolean).join(' · ');h.append(s);
+    p.textContent=(m.description||'')+' ';d.textContent='Download';d.href=m.file;d.download='';p.append(d);
+    a.append(h,p);document.getElementById('list').append(a);
+  }
+}).catch(()=>{document.getElementById('list').textContent='The list could not be loaded.'});
+</script>
+</body>
+</html>

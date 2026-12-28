@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "modules": [
+    {
+      "id": "skyblock",
+      "name": "Skyblock",
+      "version": "2.1",
+      "author": "lucienmc, Atomic",
+      "description": "Skyblock.net's chat: names, ranks, DMs, its servers, and filters for votes, raffles and events.",
+      "servers": [
+        "skyblock.net"
+      ],
+      "file": "modules/skyblock.json"
+    }
+  ]
+}
